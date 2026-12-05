@@ -60,7 +60,7 @@ endif
 set belloff=all
 if has('gui_running')
     set guifont=JetBrainsMono-Regular:h16
-    set guioptions-=mTrRlLb
+    set guioptions=
 endif
 
 nnoremap \b :b *
@@ -70,7 +70,7 @@ nnoremap \F :find <C-R>=fnameescape(expand('%:p:h')).'/*'<CR>
 nnoremap \g :Grep<Space>
 nnoremap \G :LGrep<Space>
 nnoremap \l :Explore<CR>
-nnoremap \t :tag *
+nnoremap \t :tag /
 nnoremap mt :Start ctags -R<CR>
 
 set path-=/usr/include

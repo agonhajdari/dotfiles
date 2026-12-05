@@ -24,3 +24,6 @@
 --exclude=dist-newstyle
 --exclude=*.json
 --exclude=.angular
+--exclude=vcpkg
+--exclude=build
+--exclude=*.md
