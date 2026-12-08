@@ -5,6 +5,7 @@ set encoding=utf-8
 let s:config_dir = fnamemodify(resolve(expand('<sfile>:p')), ':h')
 let &runtimepath = escape(s:config_dir, ',') . ',' . &runtimepath
 call plug#begin(s:config_dir . '/plugged')
+Plug 'tpope/vim-sensible'
 Plug 'bronson/vim-visual-star-search'
 Plug 'Konfekt/vim-formatprgs'
 Plug 'machakann/vim-highlightedyank'
@@ -13,7 +14,6 @@ Plug 'tpope/vim-dispatch'
 Plug 'tpope/vim-eunuch'
 Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-repeat'
-Plug 'tpope/vim-sensible'
 Plug 'tpope/vim-surround'
 Plug 'tpope/vim-unimpaired'
 Plug 'tpope/vim-vinegar'
@@ -39,11 +39,12 @@ endif
 set list
 set ignorecase
 set wildignorecase
+set mouse=a
 set tabstop=2 softtabstop=2 shiftwidth=2 expandtab
 let &g:listchars = "tab:\u21e5\u00b7,trail:\u2423,extends:\u21c9,precedes:\u21c7,nbsp:\u00b7"
 let &g:fillchars = "vert:\u250b,fold:\u00b7"
 try
-  colorscheme wildcharm
+  colorscheme catppuccin
 catch /^Vim\%((\a\+)\)\=:E185/
   colorscheme default
 endtry
@@ -59,10 +60,19 @@ if executable('rg')
 endif
 set belloff=all
 if has('gui_running')
-    set guifont=JetBrainsMono-Regular:h16
-    set guioptions=
+    if has('win32')
+        set guifont=JetBrains\ Mono:h16
+    else
+        " set guifont=JetBrainsMono-Regular:h16
+        set guifont=JetBrainsMonoNF-Regular:h16
+    endif
+    set guioptions=eg
+endif
+if has('gui_macvim')
+    set macmeta
 endif
 
+map Y y$
 nnoremap \b :b *
 nnoremap \e :e **/*
 nnoremap \f :find *
@@ -72,6 +82,17 @@ nnoremap \G :LGrep<Space>
 nnoremap \l :Explore<CR>
 nnoremap \t :tag /
 nnoremap mt :Start ctags -R<CR>
+nnoremap \T :tab terminal ++close<CR>
+tmap \T <C-W>:tab terminal ++close<CR>
+for i in range(1, 9)
+    execute 'map <A-' . i . '> :' . i . 'tabnext<CR>'
+    execute 'tmap <A-' . i . '> <C-W>N:' . i . 'tabnext<CR>'
+    execute 'map <D-' . i . '> :' . i . 'tabnext<CR>'
+    execute 'tmap <D-' . i . '> <C-W>N:' . i . 'tabnext<CR>'
+endfor
+
+nnoremap <A-0> :tablast<CR>
+tnoremap <A-0> <C-W>N:tablast<CR>
 
 set path-=/usr/include
 for dir in [
@@ -96,6 +117,11 @@ augroup quickfix
   autocmd!
   autocmd QuickFixCmdPost cgetexpr nested if !empty(getqflist()) | cwindow | cc 1 | endif
   autocmd QuickFixCmdPost lgetexpr nested if !empty(getloclist(0)) | lwindow | ll 1 | endif
+augroup END
+
+augroup my
+    autocmd!
+    autocmd BufWinEnter,WinEnter * if &buftype ==# 'terminal' | silent! normal! i | endif
 augroup END
 
 augroup RestoreCursor
