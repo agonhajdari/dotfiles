@@ -67,6 +67,7 @@ if has('gui_running')
         set guifont=JetBrainsMonoNF-Regular:h16
     endif
     set guioptions=eg
+    set guicursor+=a:blinkon0
 endif
 if has('gui_macvim')
     set macmeta
