@@ -73,6 +73,15 @@ if has('gui_macvim')
     set macmeta
 endif
 
+if has('win32') || has('win64')
+    let &shell = executable('pwsh') ? 'pwsh.exe' : 'powershell.exe'
+    set shellcmdflag=-NoLogo\ -NoProfile\ -Command
+    set shellquote=
+    set shellxquote=
+    set shellpipe=2>&1\ \|\ Out-File\ -Encoding\ UTF8
+    set shellredir=2>&1\ \|\ Out-File\ -Encoding\ UTF8
+endif
+
 map Y y$
 nnoremap \b :b *
 nnoremap \e :e **/*
